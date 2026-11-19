@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
+vim.loader.enable()
+
 -- Packages
 vim.pack.add({
 	{src = "https://github.com/maxmx03/solarized.nvim", name = "solarized"},
