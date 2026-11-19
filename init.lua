@@ -254,11 +254,6 @@ miniclue.setup({
   }
 })
 
-
-require('render-markdown').setup({
-    completions = { lsp = { enabled = true } },
-})
-
 -- 1. Automatically wake up and attach native Tree-sitter to every file you open
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)

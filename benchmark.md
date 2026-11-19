@@ -1,3 +1,3 @@
 | Command | Mean [ms] | Min [ms] | Max [ms] | Relative |
 |:---|---:|---:|---:|---:|
-| `nvim +qa --headless` | 221.3 ± 8.9 | 201.7 | 231.1 | 1.00 |
+| `nvim +qa --headless` | 218.0 ± 18.3 | 179.7 | 239.0 | 1.00 |
