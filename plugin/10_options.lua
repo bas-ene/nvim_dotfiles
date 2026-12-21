@@ -4,6 +4,9 @@ vim.g.maplocalleader = ","
 
 --Yank to and paste from global clipboard
 vim.o.clipboard = "unnamedplus"
+
+vim.o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (slightly faster startup)
+
 --Set tab to 4 spaces and don't use spaces instead of tab
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4

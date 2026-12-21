@@ -1,41 +1,81 @@
-vim.pack.add({"https://github.com/nvim-mini/mini.nvim"})
+GlobalConfig.now(function()
+	require('mini.icons').setup()
+	-- Mock 'nvim-tree/nvim-web-devicons' for plugins without 'mini.icons' support.
+	GlobalConfig.later(MiniIcons.mock_nvim_web_devicons)
 
-require("mini.icons").setup()
+	-- Add LSP kind icons. Useful for 'mini.completion'.
+	GlobalConfig.later(MiniIcons.tweak_lsp_kind)
+end)
 
-local gen_loader = require('mini.snippets').gen_loader
-require("mini.snippets").setup({
-	snippets = {
-		-- Load custom file with global snippets first (adjust for Windows)
-		gen_loader.from_file("~/.config/nvim/snippets/global.json"),
+GlobalConfig.later(function()
+	local ai = require('mini.ai')
+	ai.setup({
+		custom_textobjects = {
+			F = ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
+		},
 
-		-- Load snippets based on current language by reading files from
-		-- "snippets/" subdirectories from 'runtimepath' directories.
-		gen_loader.from_lang(),
-	},
-	mappings = {
-		-- Use Tab and Shift-Tab to jump between snippet placeholders.
-		-- These mappings ONLY activate when a snippet session is active!
-		jump_next = '<Tab>',
-		jump_prev = '<S-Tab>',
-		stop      = '<C-c>',
-	},
-})
-MiniSnippets.start_lsp_server()
+		-- 'mini.ai' by default mostly mimics built-in search behavior: first try
+		-- to find textobject covering cursor, then try to find to the right.
+		-- Although this works in most cases, some are confusing. It is more robust to
+		-- always try to search only covering textobject and explicitly ask to search
+		-- for next (`an`/`in`) or last (`al`/`il`).
+		-- Try this. If you don't like it - delete next line and this comment.
+		search_method = 'cover',
+	})
+end
+)
+
+GlobalConfig.later(function()
+	require("mini.surround").setup()
+end)
+
+GlobalConfig.later(function()
+	local snippets = require('mini.snippets')
+	require("mini.snippets").setup({
+		snippets = {
+			-- Load snippets based on current language by reading files from
+			-- "snippets/" subdirectories from 'runtimepath' directories.
+			snippets.gen_loader.from_lang(),
+		},
+		mappings = {
+			-- Use Tab and Shift-Tab to jump between snippet placeholders.
+			-- These mappings ONLY activate when a snippet session is active!
+			jump_next = '<Tab>',
+			jump_prev = '<S-Tab>',
+			stop      = '<C-c>',
+		},
+	})
+	MiniSnippets.start_lsp_server()
+end)
 
 require("mini.completion").setup()
-require("mini.pairs").setup()
-require("mini.ai").setup()
-require("mini.surround").setup()
-require("mini.pick").setup()
+
+GlobalConfig.later(function()
+	require('mini.pairs').setup({ modes = { command = true } })
+end)
+
 require('mini.files').setup()
+
+GlobalConfig.later(function()
+	require('mini.pick').setup()
+end)
+
 
 vim.keymap.set('n', '<leader>e', function()
 	if not MiniFiles.close() then MiniFiles.open() end
 end, { desc = "Toggle file explorer" })
 
-require("mini.extra").setup()
-require("mini.git").setup()
-require("mini.diff").setup()
+GlobalConfig.later(function()
+	require('mini.extra').setup()
+end)
+
+GlobalConfig.later(function()
+	require('mini.git').setup()
+end)
+
+GlobalConfig.later(function()
+	require('mini.diff').setup()
+end)
 
 require("mini.statusline").setup({
 	content = {
@@ -125,4 +165,3 @@ miniclue.setup({
 		delay = 100
 	}
 })
-
