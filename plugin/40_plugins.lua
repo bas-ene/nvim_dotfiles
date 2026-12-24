@@ -1,5 +1,4 @@
 vim.pack.add({
-	{ src = "https://github.com/maxmx03/solarized.nvim",                   name = "solarized" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
 	{ src = "https://github.com/chomosuke/typst-preview.nvim" },
 	{ src = "https://github.com/mason-org/mason.nvim" },
