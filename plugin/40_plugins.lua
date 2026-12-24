@@ -14,7 +14,10 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 })
 
-vim.cmd("colorscheme solarized")
+GlobalConfig.now(function()
+	vim.pack.add({ "https://github.com/miikanissi/modus-themes.nvim" })
+	vim.cmd("colorscheme modus")
+end)
 
 require('nvim-treesitter').setup({
 	ensure_installed = { 'go', 'c', 'cpp', 'java', 'lua', 'typst', 'python' },
